@@ -1,6 +1,6 @@
 {
   "repository": "backoffice",
-  "generatedAt": "2026-11-23T13:38:10.585Z",
+  "generatedAt": "2026-11-30T22:00:14.046Z",
   "categoryNames": {
     "features": "Features",
     "deployment": "Deployment",
@@ -72,31 +72,49 @@
             "emoji": "✨",
             "message": "Der Login ist jetzt ein echter Hingucker: Links zeichnet sich eine Lebenslinie durchs Arbeitsleben, auf der nacheinander Onboarding, Azubi, Mitarbeitende, Elternzeit und Offboarding aufleuchten – dazu Owly als Assistent und der Claim „Vom ersten Tag bis zum letzten. Und alles dazwischen.“ Rechts ein ruhigeres, großzügigeres Anmeldeformular, bei dem Passwort- und Code-Schritt weich einblenden 👋 Der Begrüßungstext spricht jetzt alle Mitarbeitenden an statt nur die, die ein Unternehmen verwalten 📱 Auf dem Handy wird das Markenpanel zu einem kompakten Kopfband",
             "date": "2026-09-24"
-          },
-          {
-            "hash": "778ca624",
-            "emoji": "✨",
-            "message": "Dialoge sehen jetzt überall gleich aus und ziehen sauber auf",
-            "date": "2026-09-04",
-            "description": [
-              "🎬 Der Dialog zur Mitarbeiterauswahl ist bisher schlagartig ins Bild gesprungen. Jetzt blendet er auf wie alle anderen — der Fehler steckte in der gemeinsamen Grundlage und ist damit für sämtliche Dialoge behoben",
-              "🎨 Der Auswahldialog trägt dieselbe dunkle Kopfzeile wie der Gruppen-Dialog, statt wie aus einem anderen Produkt zu wirken",
-              "🍏 Das grelle Hellgrün ist aus der Dialog-Kopfzeile verschwunden; Untertitel und Schließen-Knopf sind jetzt ruhig weiß gehalten",
-              "🧭 Die Überschriften Gruppen, Einstellungen und Fragen haben kleine Sinnbilder bekommen — das lockert die lange Seite auf"
-            ]
-          },
-          {
-            "hash": "01e8408a",
-            "emoji": "✨",
-            "message": "Wer ein Modul bucht, bekommt seine Funktionen jetzt sofort mitgeliefert — und zwar eingeschaltet. Bisher erschien der gebuchte Bereich zwar im Menü, blieb aber halb leer: Beim Wissensmanagement etwa gab es nur das Dashboard, während Interviews und Fragebögen fehlten. Der Grund war eine zweite, versteckte Maske, in der man von Hand Häkchen setzen musste, ohne zu wissen, dass es sie überhaupt gibt",
-            "date": "2026-08-16",
-            "description": [
-              "🔒 Bewusst getroffene Entscheidungen des Kunden bleiben unangetastet: Funktionen kommen ausschließlich in dem Moment dazu, in dem ein Modul neu eingeschaltet wird — nicht bei jedem Speichern. Was jemand absichtlich abgewählt hat, kommt also nicht heimlich zurück. Und beim Ausschalten eines Moduls wird nichts weggenommen, weil dieselbe Funktion oft zu mehreren gebuchten Modulen gehört",
-              "💬 In beiden Masken steht jetzt ein kurzer Hinweis, der den Zusammenhang erklärt: Das Modul bestimmt, was enthalten ist, die Funktionsschalter dienen zum Abwählen"
-            ]
           }
         ],
         "fixes": [
+          {
+            "hash": "35913c6d",
+            "emoji": "🐛",
+            "message": "Web-Push: Browser melden sich auch beim ersten Besuch und nach einem Schlüsselwechsel zuverlässig an (WRKM-1407)",
+            "date": "2026-11-26",
+            "description": [
+              "Beim allerersten Erlauben konnte die Anmeldung still scheitern, weil der Browser noch nicht ganz bereit war – vor allem Safari. Jetzt wird kurz gewartet. Und hing ein Browser noch an einem alten Push-Abo mit anderem Schlüssel, kam nie etwas an, obwohl alles „aktiv“ aussah. Das alte Abo wird jetzt erkannt und erneuert.",
+              "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+            ]
+          },
+          {
+            "hash": "4820ab75",
+            "emoji": "🐛",
+            "message": "Profil-Reiter „Benachrichtigungen“ stürzt bei mehreren Rollen nicht mehr ab (WRKM-1407)",
+            "date": "2026-11-26",
+            "description": [
+              "Wer mehr als eine Rolle hat, bekam beim Öffnen des Reiters „Benachrichtigungen“ eine Fehlerseite statt der Einstellungen. Jetzt öffnet sich der Reiter für alle.",
+              "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+            ]
+          },
+          {
+            "hash": "2a1b9f19",
+            "emoji": "🐛",
+            "message": "Web-Push: Feinschliff nach dem Gesamt-Review (WRKM-1407)",
+            "date": "2026-11-26",
+            "description": [
+              "- Push-Einstellungen: „Aufgaben & Hinweise“ behält bei Altbestand den angezeigten Wert, statt still dem geänderten Chat-Wert zu folgen",
+              "- Klick auf einen Push bei offenem Tab navigiert im Router (Schutz vor ungespeicherten Änderungen bleibt), ohne Tab öffnet sich ein neues Fenster",
+              "- Reiter „Benachrichtigungen“, Startdialog, Registrierung und Vordergrund-Pushes nur mit App-Rolle (wie AuthorizeAppRoles im Backend)",
+              "- Abmeldung während der Geräte-Anmeldung: Token wird sofort wieder getrennt",
+              "- Vordergrund-Pushes nicht während Delegation oder im Plattform-Panel",
+              "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+            ]
+          },
+          {
+            "hash": "c7b31da8",
+            "emoji": "🐛",
+            "message": "Diktieren im Browser: Doppelklick beim Start öffnet kein zweites Mikrofon mehr",
+            "date": "2026-11-23"
+          },
           {
             "hash": "8274ad05",
             "emoji": "🐛",
@@ -132,38 +150,6 @@
             "emoji": "🐛",
             "message": "„Wer darf Beiträge im Newsfeed erstellen?\" lässt sich beim Kunden jetzt wirklich speichern. Die Auswahl „Nur Administratoren\" blieb bisher nur bis zum Neuladen stehen und sprang dann heimlich auf „Offen\" zurück – dasselbe galt für die Newsfeed-Kommentare 🧹 Wer einen Kunden speichert, verstellt dabei nicht mehr nebenbei die Chat-Einstellung der work.mate-Vorlage",
             "date": "2026-09-15"
-          },
-          {
-            "hash": "51da0555",
-            "emoji": "🐛",
-            "message": "Der Menüpunkt „Wissensmanagement\" führt nicht mehr auf eine Fehlerseite. Wer die Fragebögen nicht gebucht hat, sah beim Klick statt seiner Auswertung nur noch „Seite nicht gefunden\" — die Seite war zwar fertig gebaut, aber nie unter einer eigenen Adresse hinterlegt",
-            "date": "2026-08-16",
-            "description": [
-              "🔗 Dasselbe galt still für Impulsfragen und Berichtsheft: Beide waren bisher ausschließlich als Reiter innerhalb ihres Bereichs erreichbar und lassen sich jetzt auch direkt aufrufen und als Lesezeichen ablegen",
-              "🛡️ Und Bereiche mit nur einer einzigen Unterseite zeigen diese jetzt direkt an, statt weiterzuleiten. Damit kann dieselbe Panne an anderer Stelle gar nicht mehr entstehen"
-            ]
-          },
-          {
-            "hash": "e8687a1c",
-            "emoji": "🐛",
-            "message": "Mitarbeiter-Gruppen lassen sich wieder zuweisen, auch ohne gebuchten Mitarbeiter-Assistenten. Wer das Wissensmanagement gebucht hat, hat Mitarbeiter im Haus und damit auch Mitarbeiter-Inhaltsgruppen — auf der Gruppenseite waren sie sichtbar, im Artikel aber nicht auswählbar. Die Auswahldialoge hatten die Frage \"welche Gruppen gibt es hier?\" mit \"was ist gebucht?\" beantwortet, und das ist nicht dasselbe. Betroffen waren die Mehrfachauswahl der Inhalte, der Gruppen-Dialog im Artikel, der Gruppenfilter und die Kategorien-Überschriften darin",
-            "date": "2026-08-16",
-            "description": [
-              "🔧 Dieselbe Ableitung steckt jetzt an einer Stelle und wird überall genutzt, statt in jedem Dialog neu geschrieben zu werden. Damit gilt die Wissensmanagement-Regel ab sofort einheitlich",
-              "✨ Beim Verschieben einer Inhaltsgruppe stehen nur noch Ziele zur Wahl, die es tatsächlich gibt: Das Wissensmanagement wurde angeboten, obwohl es dort gar keine Gruppen gibt, und die Mitarbeiter fehlten in der Liste",
-              "🧹 \"Zurücksetzen\" im Inhaltsfilter räumt jetzt nur noch die Filter auf und wechselt nicht mehr heimlich den Personenkreis"
-            ]
-          },
-          {
-            "hash": "9b55d708",
-            "emoji": "🐛",
-            "message": "Beim Anlegen eines Mitarbeiters standen nicht alle Phasen zur Wahl, die es beim Kunden gibt. Wer das Wissensmanagement gebucht hat, braucht Mitarbeiter als Wissensträger — angeboten wurden aber nur „Azubi\" und „Führungskraft\". Die Anlagemaske hatte eine eigene Liste geführt, die von der Nutzerverwaltung längst abgewichen war",
-            "date": "2026-08-16",
-            "description": [
-              "🏷️ Die Führungsphase heißt jetzt überall gleich. Bei Kunden ohne Suite steht dort „Ausbilder\" statt „Führungskraft\" — in der Anlagemaske, beim Phasenwechsel und in der Phasenübersicht. Bisher stand in den Formularen fest „Führung\", egal wie der Kunde seine Leute nennt",
-              "🧹 Welche Phasen es bei einem Kunden gibt, entscheidet jetzt eine einzige Stelle statt drei. Anlagemaske, Phasenwechsel und Nutzerverwaltung fragen dieselbe Produktdefinition — sie können nicht mehr auseinanderlaufen",
-              "🛟 Kein Knopf führt mehr in eine leere Pflichtauswahl: Die zusätzliche Führungsgruppe wird nur noch dort verlangt, wo der Kunde das Führungsmodul auch gebucht hat"
-            ]
           }
         ],
         "refactors": [
@@ -172,12 +158,6 @@
             "emoji": "♻️",
             "message": "E2E: Test-Admin mit Authenticator-App wird jetzt von mehreren Tests gemeinsam genutzt und sauber aufgeräumt",
             "date": "2026-11-03"
-          },
-          {
-            "hash": "bab702d3",
-            "emoji": "🔧",
-            "message": "Die Auswahl im Fragen-Editor merkt sich jetzt, welche Frage gemeint ist, statt eine Kopie davon mitzuschleppen",
-            "date": "2026-09-04"
           }
         ],
         "styles": [
@@ -203,50 +183,33 @@
             "emoji": "🎨",
             "message": "Interviews im work.mate-Look: Die Übersicht „Meine Interviews“ und das Interview selbst tragen jetzt die Hausfarben Petrol und Lime, die Hausschrift und das work.mate-Männchen im Hintergrund – statt Grün-Braun mit Honig und Koralle 🗂️ Die Interviews sitzen direkt auf der Übersicht, als dunkle Karten mit Fortschrittsbalken; laufende leuchten vorn, erledigte rücken nach hinten 🎙️ Im Interview: großer Lime-Aufnahmeknopf mit Stopp-Symbol und rotem Aufnahmepunkt, sichtbare Kennzeichnung von Rückfragen, hüpfende Punkte, während die KI nachdenkt, und zum Schluss ein Haken samt Konfetti in allen CI-Farben",
             "date": "2026-09-24"
-          },
-          {
-            "hash": "55fd4368",
-            "emoji": "🎨",
-            "message": "Oberfläche: Die Inhaltsgruppen sehen jetzt aus wie die Fragebögen. Jede Gruppe trägt den dunklen Kopf in der Hausfarbe des Kunden mit Icon und Titel, das Drei-Punkte-Menü sitzt hell darin. Darunter stehen drei ruhige Zeilen statt loser Grautexte und eines grünen Datums-Plättchens: welche Inhalte die Gruppe bündelt, wie vielen Personen sie zugewiesen ist und seit wann es sie gibt. Die Zahl der Zugewiesenen war bisher nur indirekt am gesperrten Verschieben zu erahnen, jetzt steht sie auf der Karte. Beim Überfahren hebt sich die Karte wie bei den Fragebögen; die Kachel für eine neue Gruppe ist gestrichelt und nimmt beim Überfahren den hellen Kundenton an. Das Raster folgt ebenfalls den Fragebögen: eine, zwei oder drei Spalten je nach Fensterbreite",
-            "date": "2026-09-10",
-            "description": [
-              "Der Kartenrahmen stand bisher nur in der Fragebogen-Karte. Mit der zweiten Verwendung ist er in eine gemeinsame Karte gewandert, die beide Übersichten nutzen — Kopf, Hover und Zeilen hängen damit an einer Stelle. Das Menü im Kopf erbt die helle Schrift vom Kopf; eine eigene Textfarbe am Knopf verlor gegen die Grundfarbe von MUI und zeigte das Symbol dunkel auf dunkel",
-              "Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>"
-            ]
-          },
-          {
-            "hash": "90d90e64",
-            "emoji": "🎨",
-            "message": "Oberfläche: Die Fragebogen-Übersicht wirkt nicht mehr wie eine Versicherungstabelle. Die Karten tragen jetzt einen dunklen Kopf in der Hausfarbe des Kunden — derselbe Ton wie die aktive Reiter-Pille — mit heller Schrift und einem Icon, das auf der dunklen Fläche sitzt statt auf einem weißen Plättchen. Die Zeilen darunter standen sehr luftig, ihr Abstand ist zusammengerückt, ohne gedrängt zu wirken; eine Karte ist dadurch rund ein Viertel flacher. Statt zwei stehen ab großen Fenstern drei Karten nebeneinander, auf mittleren zwei, auf schmalen eine. Beim Überfahren hebt sich die Karte leicht an, wirft einen weichen Schatten in der Kundenfarbe und der Kopf wird durchgehend dunkel; wer reduzierte Bewegung eingestellt hat, bekommt die Bewegung nicht. Der Farbverlauf im Kopf lässt sich technisch nicht weich überblenden, deshalb legt sich die satte Fläche über ihn statt ihn auszutauschen",
-            "date": "2026-09-09",
-            "description": [
-              "Das Anheben wurde in der obersten Reihe abgeschnitten. Der Seitenrahmen hielt sein horizontales Clipping über `overflow-x-hidden`, und sobald eine Achse auf `hidden` steht, macht der Browser aus der Gegenachse ein `auto` — es wurde also auch nach oben abgeschnitten. Als Reiter bringt der Rahmen zudem keinen oberen Abstand mit, den liefert bereits die Reiterleiste, sodass die Karten direkt an dieser Kante klebten. `clip` verträgt sich anders als `hidden` mit einem sichtbaren `overflow-y` und hält das seitliche Clipping, ohne einen zweiten Scrollbereich zu erzeugen — genau das, was der Rahmen laut seiner eigenen Beschreibung immer schon tun sollte. Seiten mit fester Höhe bleiben unverändert, dort begrenzt die Seite ihre Höhe bewusst selbst",
-              "Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>"
-            ]
-          },
-          {
-            "hash": "ba50b7e9",
-            "emoji": "🎨",
-            "message": "Oberfläche: Die Kundenfarbe greift jetzt auch dort, wo bisher noch das work.mate-Grün stand. Die Grundfarbe der Bedienelemente war an zweiter Stelle ein zweites Mal fest hinterlegt — deshalb blieben Schaltflächen in Formularen, der runde Aktionsknopf und die Aktionen im Seitenkopf grün, obwohl der Rest längst dem Kunden folgte. Speichern, Abbrechen und alle übrigen Formularknöpfe hängen jetzt an einer einzigen Stelle. Filter werden einheitlich hervorgehoben statt jeder in einer eigenen Signalfarbe, die Phasen im Mitarbeiterformular ebenso. Der helle Farbton wird aus der Kundenfarbe abgeleitet und muss nicht gepflegt werden. Die Hinweistexte an den Aktionen im Seitenkopf waren angelegt, aber nie zu sehen, weil der Knopf seine Referenz nicht weiterreichte; der Zurück-Knopf in Formularen trägt jetzt denselben Pfeil wie überall sonst",
-            "date": "2026-08-12"
-          },
-          {
-            "hash": "fb36b942",
-            "emoji": "🎨",
-            "message": "Oberfläche: Das Backoffice trägt jetzt die Hausfarbe des Kunden. Primärfarbe und dunkler Ton kommen aus den Kundendaten und färben Menü-Highlights, Reiter und Auswahlfelder — beim Superadmin auch dann, wenn er sich in einen Kunden hineinversetzt hat, damit sich die Farbgebung dort prüfen lässt. Ist beim Kunden nichts gepflegt, bleibt es beim work.mate-Ton. Die Rollen-Leiste trug bisher je Lebenszyklus-Rolle eine eigene Farbe; das biss sich mit der Kundenfarbe und ist einer einheitlichen hellen Hervorhebung gewichen. Aktive Flächen und Auswahlringe waren an mehreren Stellen fest verdrahtet und hätten den Wechsel sonst nicht mitgemacht",
-            "date": "2026-08-11"
-          },
-          {
-            "hash": "57807d0c",
-            "emoji": "🎨",
-            "message": "Jeder Fragetyp hat jetzt ein eigenes Sinnbild, unvollständige Fragen werden erkannt",
-            "date": "2026-09-04",
-            "description": [
-              "🔍 Fehlt einer Frage die Fragestellung, der Feldname oder bei einer Auswahl die zweite Antwortmöglichkeit, wird das künftig als Hinweis gemeldet — ohne die Bearbeitung zu blockieren"
-            ]
           }
         ],
         "tests": [
+          {
+            "hash": "112a73c0",
+            "emoji": "✅",
+            "message": "E2E: Benachrichtigungen – Hinweis „nicht unterstützt“ und „blockiert“ als getrennte Tests, je nach Firebase-Konfiguration (WRKM-1407)",
+            "date": "2026-11-26",
+            "description": [
+              "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+            ]
+          },
+          {
+            "hash": "eb2e87b8",
+            "emoji": "✅",
+            "message": "E2E: Profil-Reiter „Benachrichtigungen“ – Newsfeed auf Zusammengefasst, Hinweis bei blockierter Erlaubnis, keine Impulsfragen (WRKM-1407)",
+            "date": "2026-11-26",
+            "description": [
+              "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+            ]
+          },
+          {
+            "hash": "5066d9cd",
+            "emoji": "🧪",
+            "message": "Die automatischen Tests für Support-Zugang und Code-Abfrage warten jetzt, bis ein Dialog fertig aufgezogen ist, bevor sie klicken – damit laufen sie auch auf einer frisch gestarteten Seite zuverlässig durch",
+            "date": "2026-11-23"
+          },
           {
             "hash": "52ce7669",
             "emoji": "✅",
@@ -270,29 +233,44 @@
             "emoji": "🧪",
             "message": "Die E2E-Tests für „Meine Formulare“ laufen stabil – der Profil-Hinweis gilt im Test als schon gesehen und schnappt beim Ausfüllen nicht mehr den Fokus weg",
             "date": "2026-09-25"
-          },
-          {
-            "hash": "b0487f13",
-            "emoji": "🧪",
-            "message": "Der automatische Test kommt lokal wieder als Administrator hinein. Der Administrator in den Testdaten existiert in der lokalen Umgebung nicht mehr, jeder Test mit dieser Rolle scheiterte schon an der Anmeldung. Er zeigt jetzt auf den lokalen Standard-Admin des Demo-Kunden, der ohne echte Kundendaten auskommt",
-            "date": "2026-09-10",
-            "description": [
-              "Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>"
-            ]
-          },
-          {
-            "hash": "e607c682",
-            "emoji": "🧪",
-            "message": "Der automatische Test führt jetzt durch den neuen Fragen-Editor",
-            "date": "2026-09-04"
           }
         ],
         "docs": [
+          {
+            "hash": "60967d6f",
+            "emoji": "📝",
+            "message": "Umsetzungsplan für Push-Benachrichtigungen im Browser (WRKM-1407)",
+            "date": "2026-11-26",
+            "description": [
+              "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+            ]
+          },
+          {
+            "hash": "dd0e78a4",
+            "emoji": "📝",
+            "message": "Konzept für Push-Benachrichtigungen im Browser und sauberes Abmelden von Geräten (WRKM-1407)",
+            "date": "2026-11-26",
+            "description": [
+              "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+            ]
+          },
           {
             "hash": "189d84fe",
             "emoji": "📝",
             "message": "Newsfeed-Beiträge dürfen jetzt bis zu 3.000 statt 1.000 Zeichen lang sein – genug Platz für Jahresrückblick & Co.",
             "date": "2026-11-23"
+          },
+          {
+            "hash": "07b328ea",
+            "emoji": "📝",
+            "message": "Newsfeed-Beiträge dürfen jetzt bis zu 3.000 statt 1.000 Zeichen lang sein – genug Platz für Jahresrückblick & Co.",
+            "date": "2026-11-23"
+          },
+          {
+            "hash": "dd87315e",
+            "emoji": "📝",
+            "message": "Die Beschreibung des Code-Felds bei Verträgen erklärt jetzt genau, wann der Code aus der Authenticator-App nötig ist",
+            "date": "2026-11-20"
           },
           {
             "hash": "bc6716bc",
@@ -335,20 +313,63 @@
             "emoji": "📚",
             "message": "Das Wissen trägt jetzt den neuen work.mate-Seitenkopf „Alles, was du wissen musst. Immer griffbereit.“ und steht zentriert wie Newsfeed und Kollegen – oben rechts zählt eine Pille Artikel und Videos 🔎 Die Artikelsuche ist das große Suchfeld aus „Kollegen“: „/“ springt hinein, Escape leert es, Treffer leuchten in Lime und stehen mit Kategorie-Schild in einer Karte ✨ Highlights und Kategorien tragen kräftige Überschriften mit Anzahl, Artikel kommen als runde Karten, die sich beim Drüberfahren heben, und „Alle anzeigen“ ist ein Pillen-Knopf 🎬 Video-Kapitel zeigen beim Drüberfahren einen Lime-Play-Knopf, der Fortschrittsbalken wird Lime und ein „Geschafft“-Schild erscheint, sobald alles geschaut ist 🅿️ Alle Seiten im neuen Look laufen im Inhalt durchgehend in Poppins",
             "date": "2026-09-25"
-          },
-          {
-            "hash": "5b30cd53",
-            "emoji": "📚",
-            "message": "Wissensmanagement ist jetzt ein eigenes buchbares Modul. Bisher war es ein Häkchen in der Funktionsliste — jetzt steht es bei den aktiven Modulen und bringt Interviews, Owly und Wissenspools mit. Wer es bucht, kann außerdem Mitarbeiter pflegen und Mitarbeiter-Inhaltsgruppen anlegen, ohne den ganzen Mitarbeiter-Assistenten zu buchen",
-            "date": "2026-08-16",
-            "description": [
-              "🔒 Das Menü zeigt nur noch, was der Kunde wirklich gebucht hat. Bisher reichte ein gesetzter Funktionsschalter, damit ein Bereich auftauchte — auch wenn das zugehörige Modul gar nicht dabei war. Jetzt gilt für jeden Menüpunkt beides: Das Modul muss gebucht und die Funktion nicht abgewählt sein. Owly und die Interviews verschwinden entsprechend, wenn das Wissensmanagement fehlt",
-              "👥 In der Nutzerverwaltung stehen nur noch die Personenkreise zur Auswahl, die es beim Kunden gibt. Ein Kunde ohne Azubis sah bisher trotzdem einen Azubi-Reiter, der immer leer blieb. Mit gebuchtem Wissensmanagement bleiben die Mitarbeiter sichtbar — sonst fände man seine Wissensträger nicht mehr",
-              "🎛️ Die Kundenpflege bietet jetzt die Schalter, die bisher fehlten: Videos, Noten, Interviews und Owly lassen sich einzeln an- und abschalten. Das stillgelegte Wissensmanagement-Häkchen ist aus der Funktionsliste verschwunden, weil es dort nichts mehr zu suchen hat"
-            ]
           }
         ],
         "security": [
+          {
+            "hash": "804eb62a",
+            "emoji": "🔒",
+            "message": "Hinweise bleiben auch im Fehlerprotokoll außen vor: Solange eine Seite des Hinweisgebersystems offen ist, wird gar nichts protokolliert",
+            "date": "2026-11-27"
+          },
+          {
+            "hash": "383e2568",
+            "emoji": "🔒",
+            "message": "Neue Karte „Laufzeit“ in den Umfrage-Einstellungen: Umfrage mit einem Klick schließen oder wieder öffnen, optional ein automatisches Enddatum mit Uhrzeit setzen 🏷️ Die Formularliste zeigt auf einen Blick „Geschlossen seit …“ oder „Läuft bis …“ 🔕 Bei geschlossenen Umfragen sind die Erinnerungs-Buttons gesperrt 🗓️ In „Meine Formulare“ steht bei Umfragen mit Frist „Anmeldung bis …“; eine geschlossene Umfrage zeigt einen klaren Hinweis statt des Formulars",
+            "date": "2026-11-24"
+          },
+          {
+            "hash": "0f25374b",
+            "emoji": "🔐",
+            "message": "Die Code-Abfrage auf der Vertragsseite erscheint jetzt immer, wenn eine Änderung die Lizenz des Kunden früher enden lässt – nicht mehr nur, wenn danach gar kein Vertrag mehr läuft 🔁 Hat jemand anderes die Verträge inzwischen geändert, siehst du „Die Vertragslaufzeiten wurden inzwischen geändert – bitte neu laden.“, die Vertragsliste lädt sich neu und eine offene Code-Abfrage schließt sich",
+            "date": "2026-11-20"
+          },
+          {
+            "hash": "89dc2de0",
+            "emoji": "🔐",
+            "message": "Läuft nach einer Vertragsänderung kein Vertrag mehr, fragt die Vertragsseite nach dem Code aus deiner Authenticator-App und speichert danach – „Abbrechen“ lässt den Vertrag unverändert 🛡️ Verlangt der Server bei Superadmins oder Support Agents unerwartet einen Code (z.B. durch eine neue Inhaltsgruppe), öffnet sich die Code-Abfrage statt einer Fehlermeldung 🧭 Links, die Punkt-Segmente hinter Leerzeichen verstecken, werden ebenfalls als Pfadtrick erkannt und schicken keine Anfrage los",
+            "date": "2026-11-20"
+          },
+          {
+            "hash": "d76c0935",
+            "emoji": "🔐",
+            "message": "Kunde löschen, einen Vertrag auf „Beendet“ setzen und App-Versionen speichern fragen jetzt jedes Mal nach dem Code aus deiner Authenticator-App – „Abbrechen“ schickt nichts ab 🛡️ Superadmins und Support Agents löschen, ihnen ein Austrittsdatum setzen, sie umstufen oder einen Phasenwechsel für sie planen bestätigst du als Superadmin ebenfalls mit deinem Code 🔁 Hat jemand anderes die Kundenfreigaben eines Support Agents inzwischen geändert, wird nichts überschrieben – du siehst „Die Freigaben wurden inzwischen geändert – bitte prüfen.“ und die aktuelle Liste",
+            "date": "2026-11-20"
+          },
+          {
+            "hash": "60c67430",
+            "emoji": "🔐",
+            "message": "Support Agent anlegen und jede Änderung seiner Kundenfreigaben bestätigst du jetzt mit dem Code aus deiner Authenticator-App – „Abbrechen“ verwirft die Änderung, ohne etwas zu speichern 🛡️ Auch eine neue E-Mail-Adresse oder Telefonnummer und der Passwort-Link für Superadmins und Support Agents fragen nach deinem Code 🔄 Beginnt oder endet ein Support-Zugang in einem anderen Tab, lädt dieser Tab neu, statt mit offenen Formularen im falschen Kunden weiterzuarbeiten ⏱️ Läuft ein Support-Zugang ab, lädt die Seite neu, meldet „Die Delegation ist abgelaufen“ und beendet den Zugang auch auf dem Server",
+            "date": "2026-11-19"
+          },
+          {
+            "hash": "211964a2",
+            "emoji": "🔒",
+            "message": "Bei den Support Agents gibt es kein „Alle auswählen“ mehr: Kunden werden nur gezielt freigegeben, und die Kundenauswahl bleibt gesperrt, bis die Kundenliste geladen ist, damit keine Freigaben versehentlich entfallen 🛡️ „Zurücksetzen“ der Zwei-Faktor-Anmeldung wird bei der eigenen Zeile nicht mehr angeboten 🔄 Nach dem Ändern einer Freigabe lädt die Liste den Stand des Servers neu",
+            "date": "2026-11-19"
+          },
+          {
+            "hash": "b77ff77a",
+            "emoji": "🔐",
+            "message": "Kunden lassen sich wieder öffnen: „Delegieren“ in der Kundenliste fragt jetzt den 6-stelligen Code aus der eigenen Authenticator-App ab und öffnet den Kunden danach für 60 Minuten als „work.mate Support“ 🙅 Ist die eigene Authenticator-App noch nicht eingerichtet, gibt es einen Hinweis mit Link zur Einrichtung im Profil; ein falscher Code, ein gesperrter Kunde oder zu viele Fehlversuche werden direkt im Dialog gemeldet – abgemeldet wird dabei niemand 🟧 Solange man in einem Kunden arbeitet, steht oben dauerhaft „Du arbeitest als work.mate Support bei … – Zugriff endet in … Min.“, daneben der Knopf „Delegation beenden“, der ohne erneute Anmeldung zurück zur Kundenliste führt 🛡️ Im Profil des Support-Kontos gibt es keinen Reiter „Sicherheit“ – es hat keine eigene Authenticator-App",
+            "date": "2026-11-19"
+          },
+          {
+            "hash": "0c367480",
+            "emoji": "🔐",
+            "message": "Die Delegation in einen Kunden ist jetzt ein echter Sitzungswechsel: Das Dashboard arbeitet währenddessen mit der vom Server ausgestellten Sitzung des Kontos „work.mate Support“ und legt die eigene Anmeldung so lange beiseite ⏱️ Nach 60 Minuten oder sobald der Server die Delegation nicht mehr anerkennt, geht es automatisch zurück ins eigene Konto – mit dem Hinweis „Die Delegation ist abgelaufen“ 🚪 „Delegation beenden“ und Abmelden beenden die Delegation auch auf dem Server; beim Wechsel werden alle zwischengespeicherten Daten verworfen, damit nichts aus der einen Sitzung in der anderen auftaucht 🗂️ Mehrere offene Tabs bleiben beim Starten, Beenden und Abmelden auf demselben Stand 🚧 Das Öffnen eines Kunden aus der Kundenliste ist kurz pausiert und kommt in Kürze mit Code-Bestätigung zurück",
+            "date": "2026-11-19"
+          },
           {
             "hash": "d755cc70",
             "emoji": "🔐",
@@ -375,31 +396,15 @@
             "emoji": "🔒",
             "message": "Der Plus-Button für neue Newsfeed-Beiträge erscheint nur noch, wenn man auch posten darf: Administratoren immer, alle anderen nur, wenn der Newsfeed für alle offen ist. Bisher ließ sich der Dialog trotzdem öffnen und erst beim Absenden kam die Absage",
             "date": "2026-09-16"
-          },
-          {
-            "hash": "fba737a4",
-            "emoji": "🔒",
-            "message": "Ein schreibgeschütztes Formular sagt jetzt deutlich, dass es schreibgeschützt ist — und wie man trotzdem eine eigene Fassung bekommt",
-            "date": "2026-09-04"
-          },
-          {
-            "hash": "cd4f1ee3",
-            "emoji": "🔒",
-            "message": "Funktionsschalter, die nichts bewirken, lassen sich nicht mehr umlegen. Wer das Wissensmanagement nicht gebucht hat, konnte Interviews und Owly trotzdem anhaken — ein Häkchen, das aussieht wie eine Zusage und ins Leere lief. Der Bereich ist jetzt ausgegraut, die Schalter sind gesperrt, und eine kleine Markierung an der Überschrift sagt, woran es liegt",
-            "date": "2026-08-16",
-            "description": [
-              "🎓 Dasselbe gilt für die Ausbildung und für die einzelnen Funktionen im oberen Bereich: Was zu keinem gebuchten Modul gehört, ist sichtbar, aber nicht bedienbar. Funktionen, die in mehreren Modulen stecken — Newsfeed, Chats, Artikel — bleiben offen, solange auch nur eines davon gebucht ist",
-              "✅ Wird ein Modul in den Stammdaten eingeschaltet, ist der zugehörige Bereich sofort wieder offen"
-            ]
-          },
-          {
-            "hash": "86ca9059",
-            "emoji": "🔒",
-            "message": "Die Lernorte-Verwaltung ist ab sofort ausschließlich Administratoren vorbehalten. Eine Ausbildungsleitung findet den Bereich weder im Menü noch über die direkte Adresse — dort greift jetzt die gewohnte Seite-nicht-gefunden-Meldung",
-            "date": "2026-08-16"
           }
         ],
         "other": [
+          {
+            "hash": "51d7d760",
+            "emoji": "🗑️",
+            "message": "Diktate lassen sich im Backoffice direkt in der Übersicht und auf der Detailseite löschen",
+            "date": "2026-11-23"
+          },
           {
             "hash": "77962f19",
             "emoji": "🗑️",
